@@ -1,0 +1,18 @@
+{
+	"howl": {
+		"category": "neutral",
+		"sounds": [
+			{
+				"name": "howlingmoon:howl"
+			}
+		]
+	},
+	"heartbeat_delay": {
+		"category": "neutral",
+		"sounds": [
+			{
+				"name": "howlingmoon:heartbeat_delay"
+			}
+		]
+	}
+}

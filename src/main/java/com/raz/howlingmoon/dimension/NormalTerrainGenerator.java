@@ -1,0 +1,223 @@
+package com.raz.howlingmoon.dimension;
+
+import java.util.Random;
+import net.minecraft.init.Blocks;
+import net.minecraft.util.math.MathHelper;
+import net.minecraft.world.World;
+import net.minecraft.world.biome.Biome;
+import net.minecraft.world.chunk.ChunkPrimer;
+import net.minecraft.world.gen.IChunkGenerator;
+import net.minecraft.world.gen.NoiseGeneratorOctaves;
+import net.minecraft.world.gen.NoiseGeneratorPerlin;
+import net.minecraftforge.event.ForgeEventFactory;
+import net.minecraftforge.event.terraingen.InitNoiseGensEvent;
+import net.minecraftforge.event.terraingen.TerrainGen;
+
+public class NormalTerrainGenerator {
+   private World world;
+   private Random random;
+   private final double[] heightMap = new double[825];
+   private double[] mainNoiseRegion;
+   private double[] minLimitRegion;
+   private double[] maxLimitRegion;
+   private double[] depthRegion;
+   private NoiseGeneratorOctaves minLimitPerlinNoise;
+   private NoiseGeneratorOctaves maxLimitPerlinNoise;
+   private NoiseGeneratorOctaves mainPerlinNoise;
+   private NoiseGeneratorPerlin surfaceNoise;
+   private NoiseGeneratorOctaves depthNoise;
+   private final float[] biomeWeights = new float[25];
+   private double[] depthBuffer = new double[256];
+   private Biome[] biomesForGeneration;
+
+   public NormalTerrainGenerator() {
+      for(int j = -2; j <= 2; ++j) {
+         for(int k = -2; k <= 2; ++k) {
+            float f = 10.0F / MathHelper.sqrt((float)(j * j + k * k) + 0.2F);
+            this.biomeWeights[j + 2 + (k + 2) * 5] = f;
+         }
+      }
+
+   }
+
+   public void setBiomesForGeneration(Biome[] biomesForGeneration) {
+      this.biomesForGeneration = biomesForGeneration;
+   }
+
+   public void setup(World world, Random rand) {
+      this.world = world;
+      this.random = rand;
+      this.minLimitPerlinNoise = new NoiseGeneratorOctaves(rand, 16);
+      this.maxLimitPerlinNoise = new NoiseGeneratorOctaves(rand, 16);
+      this.mainPerlinNoise = new NoiseGeneratorOctaves(rand, 8);
+      this.surfaceNoise = new NoiseGeneratorPerlin(rand, 4);
+      NoiseGeneratorOctaves noiseGen5 = new NoiseGeneratorOctaves(rand, 10);
+      this.depthNoise = new NoiseGeneratorOctaves(rand, 16);
+      NoiseGeneratorOctaves mobSpawnerNoise = new NoiseGeneratorOctaves(rand, 8);
+      InitNoiseGensEvent.ContextOverworld ctx = new InitNoiseGensEvent.ContextOverworld(this.minLimitPerlinNoise, this.maxLimitPerlinNoise, this.mainPerlinNoise, this.surfaceNoise, noiseGen5, this.depthNoise, mobSpawnerNoise);
+      ctx = (InitNoiseGensEvent.ContextOverworld)TerrainGen.getModdedNoiseGenerators(world, rand, ctx);
+      this.minLimitPerlinNoise = ctx.getLPerlin1();
+      this.maxLimitPerlinNoise = ctx.getLPerlin2();
+      this.mainPerlinNoise = ctx.getPerlin();
+      this.surfaceNoise = ctx.getHeight();
+      this.depthNoise = ctx.getDepth();
+   }
+
+   private void generateHeightmap(int chunkX4, int chunkY4, int chunkZ4) {
+      this.depthRegion = this.depthNoise.generateNoiseOctaves(this.depthRegion, chunkX4, chunkZ4, 5, 5, (double)200.0F, (double)200.0F, (double)0.5F);
+      this.mainNoiseRegion = this.mainPerlinNoise.generateNoiseOctaves(this.mainNoiseRegion, chunkX4, chunkY4, chunkZ4, 5, 33, 5, 8.555150000000001, 4.277575000000001, 8.555150000000001);
+      this.minLimitRegion = this.minLimitPerlinNoise.generateNoiseOctaves(this.minLimitRegion, chunkX4, chunkY4, chunkZ4, 5, 33, 5, 684.412, 684.412, 684.412);
+      this.maxLimitRegion = this.maxLimitPerlinNoise.generateNoiseOctaves(this.maxLimitRegion, chunkX4, chunkY4, chunkZ4, 5, 33, 5, 684.412, 684.412, 684.412);
+      int l = 0;
+      int i1 = 0;
+
+      for(int j1 = 0; j1 < 5; ++j1) {
+         for(int k1 = 0; k1 < 5; ++k1) {
+            float f = 0.0F;
+            float f1 = 0.0F;
+            float f2 = 0.0F;
+            byte b0 = 2;
+
+            for(int l1 = -b0; l1 <= b0; ++l1) {
+               for(int i2 = -b0; i2 <= b0; ++i2) {
+                  Biome biome = this.biomesForGeneration[0];
+                  float baseHeight = biome.getBaseHeight();
+                  float variation = biome.getHeightVariation();
+                  float f5 = this.biomeWeights[l1 + 2 + (i2 + 2) * 5] / (baseHeight + 2.0F);
+                  f += variation * f5;
+                  f1 += baseHeight * f5;
+                  f2 += f5;
+               }
+            }
+
+            f /= f2;
+            f1 /= f2;
+            f = f * 0.9F + 0.1F;
+            f1 = (f1 * 4.0F - 1.0F) / 8.0F;
+            double d12 = this.depthRegion[i1] / (double)8000.0F;
+            if (d12 < (double)0.0F) {
+               d12 = -d12 * 0.3;
+            }
+
+            d12 = d12 * (double)3.0F - (double)2.0F;
+            if (d12 < (double)0.0F) {
+               d12 /= (double)2.0F;
+               if (d12 < (double)-1.0F) {
+                  d12 = (double)-1.0F;
+               }
+
+               d12 /= 1.4;
+               d12 /= (double)2.0F;
+            } else {
+               if (d12 > (double)1.0F) {
+                  d12 = (double)1.0F;
+               }
+
+               d12 /= (double)8.0F;
+            }
+
+            ++i1;
+            double d13 = (double)f1;
+            double d14 = (double)f;
+            d13 += d12 * 0.2;
+            d13 = d13 * (double)8.5F / (double)8.0F;
+            double d5 = (double)8.5F + d13 * (double)4.0F;
+
+            for(int j2 = 0; j2 < 33; ++j2) {
+               double d6 = ((double)j2 - d5) * (double)12.0F * (double)128.0F / (double)256.0F / d14;
+               if (d6 < (double)0.0F) {
+                  d6 *= (double)4.0F;
+               }
+
+               double d7 = this.minLimitRegion[l] / (double)512.0F;
+               double d8 = this.maxLimitRegion[l] / (double)512.0F;
+               double d9 = (this.mainNoiseRegion[l] / (double)10.0F + (double)1.0F) / (double)2.0F;
+               double d10 = MathHelper.clamp(d7, d8, d9) - d6;
+               if (j2 > 29) {
+                  double d11 = (double)((float)(j2 - 29) / 3.0F);
+                  d10 = d10 * ((double)1.0F - d11) + (double)-10.0F * d11;
+               }
+
+               this.heightMap[l] = d10;
+               ++l;
+            }
+         }
+      }
+
+   }
+
+   public void generate(int chunkX, int chunkZ, ChunkPrimer primer) {
+      this.generateHeightmap(chunkX * 4, 0, chunkZ * 4);
+      byte waterLevel = 63;
+
+      for(int x4 = 0; x4 < 4; ++x4) {
+         int l = x4 * 5;
+         int i1 = (x4 + 1) * 5;
+
+         for(int z4 = 0; z4 < 4; ++z4) {
+            int k1 = (l + z4) * 33;
+            int l1 = (l + z4 + 1) * 33;
+            int i2 = (i1 + z4) * 33;
+            int j2 = (i1 + z4 + 1) * 33;
+
+            for(int height32 = 0; height32 < 32; ++height32) {
+               double d0 = (double)0.125F;
+               double d1 = this.heightMap[k1 + height32];
+               double d2 = this.heightMap[l1 + height32];
+               double d3 = this.heightMap[i2 + height32];
+               double d4 = this.heightMap[j2 + height32];
+               double d5 = (this.heightMap[k1 + height32 + 1] - d1) * d0;
+               double d6 = (this.heightMap[l1 + height32 + 1] - d2) * d0;
+               double d7 = (this.heightMap[i2 + height32 + 1] - d3) * d0;
+               double d8 = (this.heightMap[j2 + height32 + 1] - d4) * d0;
+
+               for(int h = 0; h < 8; ++h) {
+                  double d9 = (double)0.25F;
+                  double d10 = d1;
+                  double d11 = d2;
+                  double d12 = (d3 - d1) * d9;
+                  double d13 = (d4 - d2) * d9;
+                  int height = height32 * 8 + h;
+
+                  for(int x = 0; x < 4; ++x) {
+                     double d14 = (double)0.25F;
+                     double d16 = (d11 - d10) * d14;
+                     double d15 = d10 - d16;
+
+                     for(int z = 0; z < 4; ++z) {
+                        if (height < 2) {
+                           primer.setBlockState(x4 * 4 + x, height32 * 8 + h, z4 * 4 + z, Blocks.BEDROCK.getDefaultState());
+                        } else if ((d15 += d16) > (double)0.0F) {
+                           primer.setBlockState(x4 * 4 + x, height32 * 8 + h, z4 * 4 + z, Blocks.STONE.getDefaultState());
+                        }
+                     }
+
+                     d10 += d12;
+                     d11 += d13;
+                  }
+
+                  d1 += d5;
+                  d2 += d6;
+                  d3 += d7;
+                  d4 += d8;
+               }
+            }
+         }
+      }
+
+   }
+
+   public void replaceBiomeBlocks(int x, int z, ChunkPrimer primer, IChunkGenerator generator, Biome[] biomes) {
+      if (ForgeEventFactory.onReplaceBiomeBlocks(generator, x, z, primer, this.world)) {
+         this.depthBuffer = this.surfaceNoise.getRegion(this.depthBuffer, (double)(x * 16), (double)(z * 16), 16, 16, (double)0.0625F, (double)0.0625F, (double)1.0F);
+
+         for(int i = 0; i < 16; ++i) {
+            for(int j = 0; j < 16; ++j) {
+               Biome biome = biomes[j + i * 16];
+               biome.genTerrainBlocks(this.world, this.random, primer, x * 16 + i, z * 16 + j, this.depthBuffer[j + i * 16]);
+            }
+         }
+
+      }
+   }
+}

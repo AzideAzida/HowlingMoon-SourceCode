@@ -1,0 +1,455 @@
+package com.raz.howlingmoon.client;
+
+import net.minecraft.client.model.ModelBase;
+import net.minecraft.client.model.ModelRenderer;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.EnumHandSide;
+import net.minecraft.util.math.MathHelper;
+
+public class ModelBeast extends ModelBase {
+   ModelRenderer head;
+   ModelRenderer neck;
+   ModelRenderer rightFoot;
+   ModelRenderer leftFoot;
+   ModelRenderer rightLeg;
+   ModelRenderer rightAnkle;
+   ModelRenderer rightThigh;
+   ModelRenderer upperBody;
+   ModelRenderer lowerBody;
+   ModelRenderer middleBody;
+   ModelRenderer leftLeg;
+   ModelRenderer leftAnkle;
+   ModelRenderer leftThigh;
+   ModelRenderer nose;
+   ModelRenderer rightEar;
+   ModelRenderer leftEar;
+   ModelRenderer tail;
+   ModelRenderer tail2;
+   ModelRenderer tail3;
+   ModelRenderer tail4;
+   ModelRenderer rightArm;
+   ModelRenderer rightForearm;
+   ModelRenderer rightHand;
+   ModelRenderer leftArm;
+   ModelRenderer leftForearm;
+   ModelRenderer leftHand;
+   private float xhead = 0.0698132F;
+   private float xArm = 0.2443461F;
+   private float xForeArm = -0.2617994F;
+   private float xleg = 0.418879F;
+   private float xThigh = -0.1047198F;
+   private float xAnkle = -0.3490659F;
+   private float xUpperBody = 0.2094395F;
+   private float xMiddleBody = 0.1047198F;
+   private float xNeck = 0.4712389F;
+   private float sneakX = 1.570796F;
+   public int heldItemLeft;
+   public int heldItemRight;
+   public boolean isSneak;
+   public boolean isSprinting;
+
+   public ModelBeast() {
+      this.textureWidth = 128;
+      this.textureHeight = 128;
+      this.head = new ModelRenderer(this, 65, 0);
+      this.head.addBox(-4.0F, -4.0F, -9.0F, 8, 8, 9);
+      this.head.setRotationPoint(0.0F, -17.0F, 1.0F);
+      this.head.setTextureSize(this.textureWidth, this.textureHeight);
+      this.head.mirror = true;
+      this.setRotation(this.head, 0.0698132F, 0.0F, 0.0F);
+      this.neck = new ModelRenderer(this, 0, 97);
+      this.neck.addBox(-4.5F, -20.0F, 3.0F, 9, 5, 9);
+      this.neck.setRotationPoint(0.0F, 6.0F, 1.0F);
+      this.neck.setTextureSize(this.textureWidth, this.textureHeight);
+      this.neck.mirror = true;
+      this.setRotation(this.neck, 0.4712389F, 0.0F, 0.0F);
+      this.rightFoot = new ModelRenderer(this, 95, 123);
+      this.rightFoot.addBox(-2.0F, 17.0F, -1.5F, 4, 2, 3);
+      this.rightFoot.setRotationPoint(-4.0F, 5.0F, 0.0F);
+      this.rightFoot.setTextureSize(this.textureWidth, this.textureHeight);
+      this.rightFoot.mirror = true;
+      this.setRotation(this.rightFoot, 0.0F, 0.0F, 0.0F);
+      this.leftFoot = new ModelRenderer(this, 112, 123);
+      this.leftFoot.addBox(-2.0F, 17.0F, -1.5F, 4, 2, 3);
+      this.leftFoot.setRotationPoint(4.0F, 5.0F, 0.0F);
+      this.leftFoot.setTextureSize(this.textureWidth, this.textureHeight);
+      this.leftFoot.mirror = true;
+      this.setRotation(this.leftFoot, 0.0F, 0.0F, 0.0F);
+      this.rightLeg = new ModelRenderer(this, 95, 100);
+      this.rightLeg.addBox(-2.0F, 5.1F, -5.2F, 4, 8, 4);
+      this.rightLeg.setRotationPoint(-4.0F, 5.0F, 0.0F);
+      this.rightLeg.setTextureSize(this.textureWidth, this.textureHeight);
+      this.rightLeg.mirror = true;
+      this.setRotation(this.rightLeg, 0.418879F, 0.0F, 0.0F);
+      this.rightAnkle = new ModelRenderer(this, 95, 113);
+      this.rightAnkle.addBox(-1.5F, 10.3F, 5.433333F, 3, 6, 3);
+      this.rightAnkle.setRotationPoint(-4.0F, 5.0F, 0.0F);
+      this.rightAnkle.setTextureSize(this.textureWidth, this.textureHeight);
+      this.rightAnkle.mirror = true;
+      this.setRotation(this.rightAnkle, -0.3490659F, 0.0F, 0.0F);
+      this.rightThigh = new ModelRenderer(this, 95, 88);
+      this.rightThigh.addBox(-2.0F, 0.0F, -2.0F, 4, 7, 4);
+      this.rightThigh.setRotationPoint(-4.0F, 5.0F, 0.0F);
+      this.rightThigh.setTextureSize(this.textureWidth, this.textureHeight);
+      this.rightThigh.mirror = true;
+      this.setRotation(this.rightThigh, -0.1047198F, 0.0F, 0.0F);
+      this.upperBody = new ModelRenderer(this, 65, 18);
+      this.upperBody.addBox(-7.0F, -18.0F, -5.0F, 14, 9, 14);
+      this.upperBody.setRotationPoint(0.0F, 6.0F, 1.0F);
+      this.upperBody.setTextureSize(this.textureWidth, this.textureHeight);
+      this.upperBody.mirror = true;
+      this.setRotation(this.upperBody, 0.2094395F, 0.0F, 0.0F);
+      this.lowerBody = new ModelRenderer(this, 50, 111);
+      this.lowerBody.addBox(-5.0F, -6.0F, -5.0F, 10, 7, 10);
+      this.lowerBody.setRotationPoint(0.0F, 6.0F, 1.0F);
+      this.lowerBody.setTextureSize(this.textureWidth, this.textureHeight);
+      this.lowerBody.mirror = true;
+      this.setRotation(this.lowerBody, 0.0F, 0.0F, 0.0F);
+      this.middleBody = new ModelRenderer(this, 0, 112);
+      this.middleBody.addBox(-6.0F, -10.0F, -4.5F, 12, 4, 12);
+      this.middleBody.setRotationPoint(0.0F, 6.0F, 1.0F);
+      this.middleBody.setTextureSize(this.textureWidth, this.textureHeight);
+      this.middleBody.mirror = true;
+      this.setRotation(this.middleBody, 0.1047198F, 0.0F, 0.0F);
+      this.leftLeg = new ModelRenderer(this, 112, 100);
+      this.leftLeg.addBox(-2.0F, 5.1F, -5.2F, 4, 8, 4);
+      this.leftLeg.setRotationPoint(4.0F, 5.0F, 0.0F);
+      this.leftLeg.setTextureSize(this.textureWidth, this.textureHeight);
+      this.leftLeg.mirror = true;
+      this.setRotation(this.leftLeg, 0.418879F, 0.0F, 0.0F);
+      this.leftAnkle = new ModelRenderer(this, 112, 113);
+      this.leftAnkle.addBox(-1.5F, 10.3F, 5.4F, 3, 6, 3);
+      this.leftAnkle.setRotationPoint(4.0F, 5.0F, 0.0F);
+      this.leftAnkle.setTextureSize(this.textureWidth, this.textureHeight);
+      this.leftAnkle.mirror = true;
+      this.setRotation(this.leftAnkle, -0.3490659F, 0.0F, 0.0F);
+      this.leftThigh = new ModelRenderer(this, 112, 88);
+      this.leftThigh.addBox(-2.0F, 0.0F, -2.0F, 4, 7, 4);
+      this.leftThigh.setRotationPoint(4.0F, 5.0F, 0.0F);
+      this.leftThigh.setTextureSize(this.textureWidth, this.textureHeight);
+      this.leftThigh.mirror = true;
+      this.setRotation(this.leftThigh, -0.1047198F, 0.0F, 0.0F);
+      this.nose = new ModelRenderer(this, 112, 5);
+      this.nose.addBox(-2.0F, 0.5F, -13.0F, 4, 3, 4);
+      this.nose.setRotationPoint(0.0F, -17.0F, 1.0F);
+      this.nose.setTextureSize(this.textureWidth, this.textureHeight);
+      this.nose.mirror = true;
+      this.setRotation(this.nose, 0.0698132F, 0.0F, 0.0F);
+      this.rightEar = new ModelRenderer(this, 115, 0);
+      this.rightEar.addBox(-3.5F, -7.0F, -3.0F, 2, 3, 1);
+      this.rightEar.setRotationPoint(0.0F, -17.0F, 1.0F);
+      this.rightEar.setTextureSize(this.textureWidth, this.textureHeight);
+      this.rightEar.mirror = true;
+      this.setRotation(this.rightEar, 0.0F, 0.0F, -0.0698132F);
+      this.leftEar = new ModelRenderer(this, 122, 0);
+      this.leftEar.addBox(1.5F, -7.0F, -3.0F, 2, 3, 1);
+      this.leftEar.setRotationPoint(0.0F, -17.0F, 1.0F);
+      this.leftEar.setTextureSize(this.textureWidth, this.textureHeight);
+      this.leftEar.mirror = true;
+      this.setRotation(this.leftEar, 0.0F, 0.0F, 0.0698132F);
+      this.tail = new ModelRenderer(this, 70, 68);
+      this.tail.addBox(-1.5F, 0.0F, -1.5F, 3, 6, 3);
+      this.tail.setRotationPoint(0.0F, 4.0F, 5.0F);
+      this.tail.setTextureSize(this.textureWidth, this.textureHeight);
+      this.tail.mirror = true;
+      this.setRotation(this.tail, 0.3490659F, 0.0F, 0.0F);
+      this.tail2 = new ModelRenderer(this, 70, 78);
+      this.tail2.addBox(-2.0F, 0.0F, -2.0F, 4, 4, 4);
+      this.tail2.setRotationPoint(0.0F, 8.0F, 6.0F);
+      this.tail2.setTextureSize(this.textureWidth, this.textureHeight);
+      this.tail2.mirror = true;
+      this.setRotation(this.tail2, 0.6632251F, 0.0F, 0.0F);
+      this.tail3 = new ModelRenderer(this, 70, 87);
+      this.tail3.addBox(-3.0F, 0.0F, -3.0F, 6, 10, 6);
+      this.tail3.setRotationPoint(0.0F, 10.0F, 8.0F);
+      this.tail3.setTextureSize(this.textureWidth, this.textureHeight);
+      this.tail3.mirror = true;
+      this.setRotation(this.tail3, 1.117011F, 0.0F, 0.0F);
+      this.tail4 = new ModelRenderer(this, 70, 104);
+      this.tail4.addBox(-1.5F, 0.0F, -1.5F, 3, 3, 3);
+      this.tail4.setRotationPoint(0.0F, 14.0F, 16.0F);
+      this.tail4.setTextureSize(this.textureWidth, this.textureHeight);
+      this.tail4.mirror = true;
+      this.setRotation(this.tail4, 1.117011F, 0.0F, 0.0F);
+      this.rightArm = new ModelRenderer(this, 95, 54);
+      this.rightArm.addBox(-4.0F, -1.0F, -2.0F, 4, 8, 4);
+      this.rightArm.setRotationPoint(-7.0F, -10.0F, 0.0F);
+      this.rightArm.setTextureSize(this.textureWidth, this.textureHeight);
+      this.rightArm.mirror = true;
+      this.setRotation(this.rightArm, 0.2443461F, 0.0F, 0.0F);
+      this.rightForearm = new ModelRenderer(this, 95, 67);
+      this.rightForearm.addBox(-4.0F, 5.2F, 1.1F, 4, 9, 4);
+      this.rightForearm.setRotationPoint(-7.0F, -10.0F, 0.0F);
+      this.rightForearm.setTextureSize(this.textureWidth, this.textureHeight);
+      this.rightForearm.mirror = true;
+      this.setRotation(this.rightForearm, -0.2617994F, 0.0F, 0.0F);
+      this.rightHand = new ModelRenderer(this, 95, 81);
+      this.rightHand.addBox(-4.0F, 14.0F, -3.0F, 4, 2, 4);
+      this.rightHand.setRotationPoint(-7.0F, -10.0F, 0.0F);
+      this.rightHand.setTextureSize(this.textureWidth, this.textureHeight);
+      this.rightHand.mirror = true;
+      this.setRotation(this.rightHand, 0.0F, 0.0F, 0.0F);
+      this.leftArm = new ModelRenderer(this, 112, 54);
+      this.leftArm.addBox(0.0F, -1.0F, -2.0F, 4, 8, 4);
+      this.leftArm.setRotationPoint(7.0F, -10.0F, 0.0F);
+      this.leftArm.setTextureSize(this.textureWidth, this.textureHeight);
+      this.leftArm.mirror = true;
+      this.setRotation(this.leftArm, 0.2443461F, 0.0F, 0.0F);
+      this.leftForearm = new ModelRenderer(this, 112, 67);
+      this.leftForearm.addBox(0.0F, 5.2F, 1.1F, 4, 9, 4);
+      this.leftForearm.setRotationPoint(7.0F, -10.0F, 0.0F);
+      this.leftForearm.setTextureSize(this.textureWidth, this.textureHeight);
+      this.leftForearm.mirror = true;
+      this.setRotation(this.leftForearm, -0.2617994F, 0.0F, 0.0F);
+      this.leftHand = new ModelRenderer(this, 112, 81);
+      this.leftHand.addBox(0.0F, 14.0F, -3.0F, 4, 2, 4);
+      this.leftHand.setRotationPoint(7.0F, -10.0F, 0.0F);
+      this.leftHand.setTextureSize(this.textureWidth, this.textureHeight);
+      this.leftHand.mirror = true;
+      this.setRotation(this.leftHand, 0.0F, 0.0F, 0.0F);
+   }
+
+   public void render(Entity entity, float f, float f1, float f2, float f3, float f4, float f5) {
+      super.render(entity, f, f1, f2, f3, f4, f5);
+      this.setRotationAngles(f, f1, f2, f3, f4, f5, entity);
+      this.head.render(f5);
+      this.rightFoot.render(f5);
+      this.leftFoot.render(f5);
+      this.rightLeg.render(f5);
+      this.rightAnkle.render(f5);
+      this.rightThigh.render(f5);
+      this.upperBody.render(f5);
+      this.lowerBody.render(f5);
+      this.middleBody.render(f5);
+      this.neck.render(f5);
+      this.leftLeg.render(f5);
+      this.leftAnkle.render(f5);
+      this.leftThigh.render(f5);
+      this.nose.render(f5);
+      this.rightEar.render(f5);
+      this.leftEar.render(f5);
+      this.tail.render(f5);
+      this.tail2.render(f5);
+      this.tail3.render(f5);
+      this.tail4.render(f5);
+      this.rightArm.render(f5);
+      this.rightForearm.render(f5);
+      this.rightHand.render(f5);
+      this.leftArm.render(f5);
+      this.leftForearm.render(f5);
+      this.leftHand.render(f5);
+   }
+
+   private void setRotation(ModelRenderer model, float x, float y, float z) {
+      model.rotateAngleX = x;
+      model.rotateAngleY = y;
+      model.rotateAngleZ = z;
+   }
+
+   public void setRotationAngles(float f, float f1, float f2, float f3, float f4, float f5, Entity entity) {
+      this.head.rotateAngleY = f3 / (180F / (float)Math.PI);
+      this.head.rotateAngleX = f4 / (180F / (float)Math.PI);
+      this.nose.rotateAngleY = this.head.rotateAngleY;
+      this.nose.rotateAngleX = this.head.rotateAngleX;
+      this.nose.rotationPointY = this.head.rotationPointY;
+      this.leftEar.rotateAngleY = this.head.rotateAngleY;
+      this.leftEar.rotateAngleX = this.head.rotateAngleX;
+      this.leftEar.rotationPointY = this.head.rotationPointY;
+      this.rightEar.rotateAngleY = this.head.rotateAngleY;
+      this.rightEar.rotateAngleX = this.head.rotateAngleX;
+      this.rightEar.rotationPointY = this.head.rotationPointY;
+      float rightAngleArmsX = MathHelper.cos(f * 0.6662F + (float)Math.PI) * 2.0F * f1 * 0.5F;
+      float leftAngleArmsX = MathHelper.cos(f * 0.6662F) * 2.0F * f1 * 0.5F;
+      if (this.isSneak || this.isSprinting) {
+         rightAngleArmsX = MathHelper.cos(f * 0.6662F + (float)Math.PI) * 1.4F * f1;
+         leftAngleArmsX = MathHelper.cos(f * 0.6662F) * 1.4F * f1;
+      }
+
+      this.rightArm.rotateAngleX = this.xArm + rightAngleArmsX;
+      this.rightForearm.rotateAngleX = this.xForeArm + rightAngleArmsX;
+      this.rightHand.rotateAngleX = rightAngleArmsX;
+      this.leftArm.rotateAngleX = this.xArm + leftAngleArmsX;
+      this.leftForearm.rotateAngleX = this.xForeArm + leftAngleArmsX;
+      this.leftHand.rotateAngleX = leftAngleArmsX;
+      this.rightArm.rotateAngleZ = 0.0F;
+      this.rightForearm.rotateAngleZ = 0.0F;
+      this.rightHand.rotateAngleZ = 0.0F;
+      this.leftArm.rotateAngleZ = 0.0F;
+      this.leftForearm.rotateAngleZ = 0.0F;
+      this.leftHand.rotateAngleZ = 0.0F;
+      this.rightArm.rotateAngleY = 0.0F;
+      this.rightForearm.rotateAngleY = 0.0F;
+      this.rightHand.rotateAngleY = 0.0F;
+      this.leftArm.rotateAngleY = 0.0F;
+      this.leftForearm.rotateAngleY = 0.0F;
+      this.leftHand.rotateAngleY = 0.0F;
+      float rightAngleX = MathHelper.cos(f * 0.6662F) * 1.4F * f1;
+      this.rightThigh.rotateAngleX = this.xThigh + rightAngleX;
+      this.rightLeg.rotateAngleX = this.xleg + rightAngleX;
+      this.rightAnkle.rotateAngleX = this.xAnkle + rightAngleX;
+      this.rightFoot.rotateAngleX = rightAngleX;
+      float leftAngleX = MathHelper.cos(f * 0.6662F + (float)Math.PI) * 1.4F * f1;
+      this.leftThigh.rotateAngleX = this.xThigh + leftAngleX;
+      this.leftLeg.rotateAngleX = this.xleg + leftAngleX;
+      this.leftAnkle.rotateAngleX = this.xAnkle + leftAngleX;
+      this.leftFoot.rotateAngleX = leftAngleX;
+      if (this.swingProgress > -9990.0F) {
+         float s = this.swingProgress;
+         this.upperBody.rotateAngleY = MathHelper.sin(MathHelper.sqrt(s) * (float)Math.PI * 2.0F) * 0.2F;
+         this.rightArm.rotationPointZ = MathHelper.sin(this.upperBody.rotateAngleY) * 5.0F;
+         this.rightArm.rotationPointX = -MathHelper.cos(this.upperBody.rotateAngleY) * 5.0F;
+         this.leftArm.rotationPointZ = -MathHelper.sin(this.upperBody.rotateAngleY) * 5.0F;
+         this.leftArm.rotationPointX = MathHelper.cos(this.upperBody.rotateAngleY) * 5.0F;
+         ModelRenderer var10000 = this.rightArm;
+         var10000.rotateAngleY += this.upperBody.rotateAngleY;
+         var10000 = this.leftArm;
+         var10000.rotateAngleY += this.upperBody.rotateAngleY;
+         var10000 = this.leftArm;
+         var10000.rotateAngleX += this.upperBody.rotateAngleY;
+         this.rightForearm.rotationPointZ = this.rightArm.rotationPointZ;
+         this.rightForearm.rotationPointX = this.rightArm.rotationPointX;
+         this.leftForearm.rotationPointZ = this.leftArm.rotationPointZ;
+         this.leftForearm.rotationPointX = this.leftArm.rotationPointX;
+         var10000 = this.rightForearm;
+         var10000.rotateAngleY += this.upperBody.rotateAngleY;
+         var10000 = this.leftForearm;
+         var10000.rotateAngleY += this.upperBody.rotateAngleY;
+         var10000 = this.leftForearm;
+         var10000.rotateAngleX += this.upperBody.rotateAngleY;
+         this.rightHand.rotationPointZ = this.rightArm.rotationPointZ;
+         this.rightHand.rotationPointX = this.rightArm.rotationPointX;
+         this.leftHand.rotationPointZ = this.leftArm.rotationPointZ;
+         this.leftHand.rotationPointX = this.leftArm.rotationPointX;
+         var10000 = this.rightHand;
+         var10000.rotateAngleY += this.upperBody.rotateAngleY;
+         var10000 = this.leftHand;
+         var10000.rotateAngleY += this.upperBody.rotateAngleY;
+         var10000 = this.leftHand;
+         var10000.rotateAngleX += this.upperBody.rotateAngleY;
+         s = 1.0F - this.swingProgress;
+         s *= s;
+         s *= s;
+         s = 1.0F - s;
+         float s1 = MathHelper.sin(s * (float)Math.PI);
+         float s2 = MathHelper.sin(this.swingProgress * (float)Math.PI) * -(this.head.rotateAngleX - 0.7F) * 0.75F;
+         this.rightArm.rotateAngleX = (float)((double)this.rightArm.rotateAngleX - ((double)s1 * 1.2 + (double)s2));
+         var10000 = this.rightArm;
+         var10000.rotateAngleY += this.upperBody.rotateAngleY * 2.0F;
+         var10000 = this.rightArm;
+         var10000.rotateAngleZ += MathHelper.sin(this.swingProgress * (float)Math.PI) * -0.4F;
+         this.rightForearm.rotateAngleX = (float)((double)this.rightForearm.rotateAngleX - ((double)s1 * 1.2 + (double)s2));
+         var10000 = this.rightForearm;
+         var10000.rotateAngleY += this.upperBody.rotateAngleY * 2.0F;
+         var10000 = this.rightForearm;
+         var10000.rotateAngleZ += MathHelper.sin(this.swingProgress * (float)Math.PI) * -0.4F;
+         this.rightHand.rotateAngleX = (float)((double)this.rightHand.rotateAngleX - ((double)s1 * 1.2 + (double)s2));
+         var10000 = this.rightHand;
+         var10000.rotateAngleY += this.upperBody.rotateAngleY * 2.0F;
+         var10000 = this.rightHand;
+         var10000.rotateAngleZ += MathHelper.sin(this.swingProgress * (float)Math.PI) * -0.4F;
+      }
+
+      if (!this.isSneak && !this.isSprinting) {
+         this.neck.rotateAngleX = this.xNeck;
+         this.upperBody.rotateAngleX = this.xUpperBody;
+         this.middleBody.rotateAngleX = this.xMiddleBody;
+         this.lowerBody.rotateAngleX = 0.0F;
+         this.head.setRotationPoint(0.0F, -17.0F, 1.0F);
+         this.nose.setRotationPoint(this.head.rotationPointX, this.head.rotationPointY, this.head.rotationPointZ);
+         this.leftEar.setRotationPoint(this.head.rotationPointX, this.head.rotationPointY, this.head.rotationPointZ);
+         this.rightEar.setRotationPoint(this.head.rotationPointX, this.head.rotationPointY, this.head.rotationPointZ);
+         this.rightArm.setRotationPoint(-7.0F, -10.0F, 0.0F);
+         this.rightForearm.setRotationPoint(-7.0F, -10.0F, 0.0F);
+         this.rightHand.setRotationPoint(-7.0F, -10.0F, 0.0F);
+         this.leftArm.setRotationPoint(7.0F, -10.0F, 0.0F);
+         this.leftForearm.setRotationPoint(7.0F, -10.0F, 0.0F);
+         this.leftHand.setRotationPoint(7.0F, -10.0F, 0.0F);
+         this.tail.setRotationPoint(0.0F, 4.0F, 5.0F);
+         this.tail2.setRotationPoint(0.0F, 8.0F, 6.0F);
+         this.tail3.setRotationPoint(0.0F, 10.0F, 8.0F);
+         this.tail4.setRotationPoint(0.0F, 14.0F, 16.0F);
+         this.tail.rotateAngleX = 0.3490659F;
+         this.tail2.rotateAngleX = 0.6632251F;
+         this.tail3.rotateAngleX = 1.117011F;
+         this.tail4.rotateAngleX = 1.117011F;
+      } else {
+         this.neck.rotateAngleX = this.xNeck + this.sneakX;
+         this.upperBody.rotateAngleX = this.xUpperBody + this.sneakX;
+         this.middleBody.rotateAngleX = this.xMiddleBody + this.sneakX;
+         this.lowerBody.rotateAngleX = this.sneakX;
+         this.head.setRotationPoint(0.0F, 8.0F, -20.0F);
+         this.nose.setRotationPoint(this.head.rotationPointX, this.head.rotationPointY, this.head.rotationPointZ);
+         this.leftEar.setRotationPoint(this.head.rotationPointX, this.head.rotationPointY, this.head.rotationPointZ);
+         this.rightEar.setRotationPoint(this.head.rotationPointX, this.head.rotationPointY, this.head.rotationPointZ);
+         this.rightArm.setRotationPoint(-7.0F, 8.0F, -13.0F);
+         this.rightForearm.setRotationPoint(-7.0F, 8.0F, -13.0F);
+         this.rightHand.setRotationPoint(-7.0F, 8.0F, -13.0F);
+         this.leftArm.setRotationPoint(7.0F, 8.0F, -13.0F);
+         this.leftForearm.setRotationPoint(7.0F, 8.0F, -13.0F);
+         this.leftHand.setRotationPoint(7.0F, 8.0F, -13.0F);
+         this.tail.setRotationPoint(0.0F, 4.0F, 1.0F);
+         this.tail2.setRotationPoint(0.0F, 6.0F, 5.0F);
+         this.tail3.setRotationPoint(0.0F, 8.0F, 8.0F);
+         this.tail4.setRotationPoint(0.0F, 11.5F, 17.0F);
+         this.tail.rotateAngleX = 1.092638F;
+         this.tail2.rotateAngleX = 1.183726F;
+         this.tail3.rotateAngleX = 1.228547F;
+         this.tail4.rotateAngleX = 1.265725F;
+      }
+
+   }
+
+   public void setModelAttributes(ModelBase model) {
+      super.setModelAttributes(model);
+      if (model instanceof ModelBeast) {
+         ModelBeast modelbiped = (ModelBeast)model;
+         this.heldItemLeft = modelbiped.heldItemLeft;
+         this.heldItemRight = modelbiped.heldItemRight;
+         this.isSneak = modelbiped.isSneak;
+         this.isSprinting = modelbiped.isSprinting;
+      }
+
+   }
+
+   public void setInvisible(boolean invisible) {
+      this.head.showModel = invisible;
+      this.neck.showModel = invisible;
+      this.rightFoot.showModel = invisible;
+      this.leftFoot.showModel = invisible;
+      this.rightLeg.showModel = invisible;
+      this.rightAnkle.showModel = invisible;
+      this.rightThigh.showModel = invisible;
+      this.upperBody.showModel = invisible;
+      this.lowerBody.showModel = invisible;
+      this.middleBody.showModel = invisible;
+      this.leftLeg.showModel = invisible;
+      this.leftAnkle.showModel = invisible;
+      this.leftThigh.showModel = invisible;
+      this.nose.showModel = invisible;
+      this.rightEar.showModel = invisible;
+      this.leftEar.showModel = invisible;
+      this.tail.showModel = invisible;
+      this.tail2.showModel = invisible;
+      this.tail3.showModel = invisible;
+      this.tail4.showModel = invisible;
+      this.rightArm.showModel = invisible;
+      this.rightForearm.showModel = invisible;
+      this.rightHand.showModel = invisible;
+      this.leftArm.showModel = invisible;
+      this.leftForearm.showModel = invisible;
+      this.leftHand.showModel = invisible;
+   }
+
+   public void postRenderArm(float scale, EnumHandSide side) {
+      this.getArmForSide(side).postRender(scale);
+   }
+
+   protected ModelRenderer getArmForSide(EnumHandSide side) {
+      return side == EnumHandSide.LEFT ? this.leftHand : this.rightHand;
+   }
+
+   protected EnumHandSide getMainHand(Entity entityIn) {
+      return entityIn instanceof EntityLivingBase ? ((EntityLivingBase)entityIn).getPrimaryHand() : EnumHandSide.RIGHT;
+   }
+}

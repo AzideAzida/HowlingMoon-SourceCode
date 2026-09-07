@@ -1,0 +1,608 @@
+{
+  "com/raz/howlingmoon/HowlingMoon": {
+    "name": "com/raz/howlingmoon/HowlingMoon",
+    "annotations": [
+      {
+        "type": "CLASS",
+        "name": "Lnet/minecraftforge/fml/common/Mod;",
+        "target": "com/raz/howlingmoon/HowlingMoon",
+        "values": {
+          "acceptedMinecraftVersions": {
+            "value": "[1.12.2]"
+          },
+          "modid": {
+            "value": "howlingmoon"
+          },
+          "name": {
+            "value": "Howling Moon"
+          },
+          "version": {
+            "value": "0.9"
+          }
+        }
+      },
+      {
+        "type": "FIELD",
+        "name": "Lnet/minecraftforge/fml/common/Mod$Instance;",
+        "target": "instance",
+        "value": {
+          "value": "howlingmoon"
+        }
+      },
+      {
+        "type": "FIELD",
+        "name": "Lnet/minecraftforge/fml/common/SidedProxy;",
+        "target": "proxy"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/Mod$EventHandler;",
+        "target": "preInit(Lnet/minecraftforge/fml/common/event/FMLPreInitializationEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/Mod$EventHandler;",
+        "target": "init(Lnet/minecraftforge/fml/common/event/FMLInitializationEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/Mod$EventHandler;",
+        "target": "postInit(Lnet/minecraftforge/fml/common/event/FMLPostInitializationEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/Mod$EventHandler;",
+        "target": "serverLoad(Lnet/minecraftforge/fml/common/event/FMLServerStartingEvent;)V"
+      }
+    ]
+  },
+  "com/raz/howlingmoon/HowlingMoon$ClientProxy$1": {
+    "name": "com/raz/howlingmoon/HowlingMoon$ClientProxy$1",
+    "interfaces": [
+      "net/minecraftforge/fml/client/registry/IRenderFactory"
+    ]
+  },
+  "com/raz/howlingmoon/HowlingMoon$ClientProxy$2": {
+    "name": "com/raz/howlingmoon/HowlingMoon$ClientProxy$2",
+    "interfaces": [
+      "net/minecraftforge/fml/client/registry/IRenderFactory"
+    ]
+  },
+  "com/raz/howlingmoon/HowlingMoon$ClientProxy$3": {
+    "name": "com/raz/howlingmoon/HowlingMoon$ClientProxy$3",
+    "interfaces": [
+      "net/minecraftforge/fml/client/registry/IRenderFactory"
+    ]
+  },
+  "com/raz/howlingmoon/HowlingMoon$ClientProxy$4": {
+    "name": "com/raz/howlingmoon/HowlingMoon$ClientProxy$4",
+    "interfaces": [
+      "net/minecraftforge/fml/client/registry/IRenderFactory"
+    ]
+  },
+  "com/raz/howlingmoon/HowlingMoon$ClientProxy$5": {
+    "name": "com/raz/howlingmoon/HowlingMoon$ClientProxy$5",
+    "interfaces": [
+      "net/minecraftforge/fml/client/registry/IRenderFactory"
+    ]
+  },
+  "com/raz/howlingmoon/HowlingMoon$ClientProxy$6": {
+    "name": "com/raz/howlingmoon/HowlingMoon$ClientProxy$6",
+    "interfaces": [
+      "net/minecraftforge/fml/client/registry/IRenderFactory"
+    ]
+  },
+  "com/raz/howlingmoon/WereEventHandler": {
+    "name": "com/raz/howlingmoon/WereEventHandler",
+    "annotations": [
+      {
+        "type": "FIELD",
+        "name": "Lnet/minecraftforge/common/capabilities/CapabilityInject;",
+        "target": "WERE_CAP",
+        "value": {
+          "type": "CLASS",
+          "value": "Lcom/raz/howlingmoon/IWerewolfCapability;"
+        }
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onEntityConstruct(Lnet/minecraftforge/event/AttachCapabilitiesEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onEntityJoinWorld(Lnet/minecraftforge/event/entity/EntityJoinWorldEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onClonePlayer(Lnet/minecraftforge/event/entity/player/PlayerEvent$Clone;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "TrackHandler(Lnet/minecraftforge/event/entity/player/PlayerEvent$StartTracking;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "jumpHeight(Lnet/minecraftforge/event/entity/living/LivingEvent$LivingJumpEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onLivingFallEvent(Lnet/minecraftforge/event/entity/living/LivingFallEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "updateStep(Lnet/minecraftforge/event/entity/living/LivingEvent$LivingUpdateEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "mercilessAttack(Lnet/minecraftforge/event/entity/player/AttackEntityEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "clawAttack(Lnet/minecraftforge/event/entity/living/LivingHurtEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onWerewolfKill(Lnet/minecraftforge/event/entity/living/LivingDeathEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onWerewolfLoot(Lnet/minecraftforge/event/entity/living/LootingLevelEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onWerewolfStartEat(Lnet/minecraftforge/event/entity/living/LivingEntityUseItemEvent$Start;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "werewolfBreakBlock(Lnet/minecraftforge/event/entity/player/PlayerEvent$BreakSpeed;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "fearTargetEvent(Lnet/minecraftforge/event/entity/living/LivingSetAttackTargetEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onWereXPPickup(Lnet/minecraftforge/event/entity/player/PlayerPickupXpEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "werewolfSleepEvent(Lnet/minecraftforge/event/entity/player/PlayerSleepInBedEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "werewolfWakeup(Lnet/minecraftforge/event/entity/player/PlayerWakeUpEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "playerInteractBlock(Lnet/minecraftforge/event/entity/player/PlayerInteractEvent$RightClickBlock;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "playerInteractItem(Lnet/minecraftforge/event/entity/player/PlayerInteractEvent$RightClickItem;)V"
+      }
+    ]
+  },
+  "com/raz/howlingmoon/WereEventHandler$1": {
+    "name": "com/raz/howlingmoon/WereEventHandler$1",
+    "interfaces": [
+      "net/minecraftforge/common/capabilities/ICapabilitySerializable"
+    ]
+  },
+  "com/raz/howlingmoon/WereLevelCommand": {
+    "name": "com/raz/howlingmoon/WereLevelCommand",
+    "interfaces": [
+      "net/minecraft/command/ICommand"
+    ]
+  },
+  "com/raz/howlingmoon/WereProgressCommand": {
+    "name": "com/raz/howlingmoon/WereProgressCommand",
+    "interfaces": [
+      "net/minecraft/command/ICommand"
+    ]
+  },
+  "com/raz/howlingmoon/WerewolfCapability": {
+    "name": "com/raz/howlingmoon/WerewolfCapability",
+    "interfaces": [
+      "com/raz/howlingmoon/IWerewolfCapability"
+    ]
+  },
+  "com/raz/howlingmoon/WerewolfClientEventHandler": {
+    "name": "com/raz/howlingmoon/WerewolfClientEventHandler",
+    "annotations": [
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onRenderPlayerPre(Lnet/minecraftforge/client/event/RenderPlayerEvent$Pre;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onRenderWerewolfPaw(Lnet/minecraftforge/client/event/RenderHandEvent;)V"
+      }
+    ]
+  },
+  "com/raz/howlingmoon/WerewolfCommand": {
+    "name": "com/raz/howlingmoon/WerewolfCommand",
+    "interfaces": [
+      "net/minecraft/command/ICommand"
+    ]
+  },
+  "com/raz/howlingmoon/WerewolfStorage": {
+    "name": "com/raz/howlingmoon/WerewolfStorage",
+    "interfaces": [
+      "net/minecraftforge/common/capabilities/Capability$IStorage"
+    ]
+  },
+  "com/raz/howlingmoon/WorldGenWolf": {
+    "name": "com/raz/howlingmoon/WorldGenWolf",
+    "interfaces": [
+      "net/minecraftforge/fml/common/IWorldGenerator"
+    ]
+  },
+  "com/raz/howlingmoon/ai/EntityAIAttackWerewolf$1": {
+    "name": "com/raz/howlingmoon/ai/EntityAIAttackWerewolf$1",
+    "interfaces": [
+      "com/google/common/base/Predicate"
+    ]
+  },
+  "com/raz/howlingmoon/ai/EntityAIAttackWerewolf$2": {
+    "name": "com/raz/howlingmoon/ai/EntityAIAttackWerewolf$2",
+    "interfaces": [
+      "com/google/common/base/Function"
+    ]
+  },
+  "com/raz/howlingmoon/ai/EntityAIAttackWerewolf$Sorter": {
+    "name": "com/raz/howlingmoon/ai/EntityAIAttackWerewolf$Sorter",
+    "interfaces": [
+      "java/util/Comparator"
+    ]
+  },
+  "com/raz/howlingmoon/ai/EntityAIAvoidWerewolf$1": {
+    "name": "com/raz/howlingmoon/ai/EntityAIAvoidWerewolf$1",
+    "interfaces": [
+      "com/google/common/base/Predicate"
+    ]
+  },
+  "com/raz/howlingmoon/ai/EntityAINearestNonWereTarget$1": {
+    "name": "com/raz/howlingmoon/ai/EntityAINearestNonWereTarget$1",
+    "interfaces": [
+      "com/google/common/base/Predicate"
+    ]
+  },
+  "com/raz/howlingmoon/ai/EntityAINearestNonWereTarget$2": {
+    "name": "com/raz/howlingmoon/ai/EntityAINearestNonWereTarget$2",
+    "interfaces": [
+      "com/google/common/base/Function"
+    ]
+  },
+  "com/raz/howlingmoon/ai/EntityAINearestNonWereTarget$Sorter": {
+    "name": "com/raz/howlingmoon/ai/EntityAINearestNonWereTarget$Sorter",
+    "interfaces": [
+      "java/util/Comparator"
+    ]
+  },
+  "com/raz/howlingmoon/blocks/BlockHunterBanner": {
+    "name": "com/raz/howlingmoon/blocks/BlockHunterBanner",
+    "interfaces": [
+      "com/raz/howlingmoon/IModelRegister",
+      "net/minecraft/block/ITileEntityProvider"
+    ]
+  },
+  "com/raz/howlingmoon/blocks/BlockSilverOre": {
+    "name": "com/raz/howlingmoon/blocks/BlockSilverOre",
+    "interfaces": [
+      "com/raz/howlingmoon/IModelRegister"
+    ]
+  },
+  "com/raz/howlingmoon/blocks/BlockWolfsbane": {
+    "name": "com/raz/howlingmoon/blocks/BlockWolfsbane",
+    "interfaces": [
+      "net/minecraft/block/IGrowable",
+      "com/raz/howlingmoon/IModelRegister"
+    ]
+  },
+  "com/raz/howlingmoon/client/CustomWerewolfResourcePack": {
+    "name": "com/raz/howlingmoon/client/CustomWerewolfResourcePack",
+    "interfaces": [
+      "net/minecraft/client/resources/IResourcePack"
+    ]
+  },
+  "com/raz/howlingmoon/client/KeyHandler": {
+    "name": "com/raz/howlingmoon/client/KeyHandler",
+    "annotations": [
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "handleKeyInputEvent(Lnet/minecraftforge/fml/common/gameevent/InputEvent$KeyInputEvent;)V"
+      }
+    ]
+  },
+  "com/raz/howlingmoon/client/LayerBeastHeldItem": {
+    "name": "com/raz/howlingmoon/client/LayerBeastHeldItem",
+    "interfaces": [
+      "net/minecraft/client/renderer/entity/layers/LayerRenderer"
+    ]
+  },
+  "com/raz/howlingmoon/client/LayerDireHeldItem": {
+    "name": "com/raz/howlingmoon/client/LayerDireHeldItem",
+    "interfaces": [
+      "net/minecraft/client/renderer/entity/layers/LayerRenderer"
+    ]
+  },
+  "com/raz/howlingmoon/client/ParticleHandler": {
+    "name": "com/raz/howlingmoon/client/ParticleHandler",
+    "annotations": [
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onRenderWorldLast(Lnet/minecraftforge/client/event/RenderWorldLastEvent;)V"
+      }
+    ]
+  },
+  "com/raz/howlingmoon/client/gui/GuiBeastPulse": {
+    "name": "com/raz/howlingmoon/client/gui/GuiBeastPulse",
+    "annotations": [
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onRenderExperienceBar(Lnet/minecraftforge/client/event/RenderGameOverlayEvent;)V"
+      }
+    ]
+  },
+  "com/raz/howlingmoon/dimension/HMChunkGenerator": {
+    "name": "com/raz/howlingmoon/dimension/HMChunkGenerator",
+    "interfaces": [
+      "net/minecraft/world/gen/IChunkGenerator"
+    ]
+  },
+  "com/raz/howlingmoon/entities/EntityHunter": {
+    "name": "com/raz/howlingmoon/entities/EntityHunter",
+    "interfaces": [
+      "net/minecraft/entity/IRangedAttackMob",
+      "net/minecraft/entity/monster/IMob"
+    ]
+  },
+  "com/raz/howlingmoon/entities/EntityTameWere": {
+    "name": "com/raz/howlingmoon/entities/EntityTameWere",
+    "interfaces": [
+      "net/minecraft/entity/IEntityOwnable"
+    ]
+  },
+  "com/raz/howlingmoon/entities/EntityWere": {
+    "name": "com/raz/howlingmoon/entities/EntityWere",
+    "interfaces": [
+      "net/minecraft/entity/monster/IMob"
+    ]
+  },
+  "com/raz/howlingmoon/entities/EntityWolfSpirit": {
+    "name": "com/raz/howlingmoon/entities/EntityWolfSpirit",
+    "interfaces": [
+      "net/minecraft/entity/IEntityOwnable"
+    ]
+  },
+  "com/raz/howlingmoon/entities/TileEntityHunterBanner": {
+    "name": "com/raz/howlingmoon/entities/TileEntityHunterBanner",
+    "interfaces": [
+      "net/minecraft/util/ITickable"
+    ]
+  },
+  "com/raz/howlingmoon/handler/ConfigHandler": {
+    "name": "com/raz/howlingmoon/handler/ConfigHandler",
+    "annotations": [
+      {
+        "type": "CLASS",
+        "name": "Lnet/minecraftforge/common/config/Config;",
+        "target": "com/raz/howlingmoon/handler/ConfigHandler",
+        "values": {
+          "modid": {
+            "value": "howlingmoon"
+          }
+        }
+      },
+      {
+        "type": "FIELD",
+        "name": "Lnet/minecraftforge/common/config/Config$LangKey;",
+        "target": "setLevelCap",
+        "value": {
+          "value": "werewolf.config.setLevelCap.name"
+        }
+      },
+      {
+        "type": "FIELD",
+        "name": "Lnet/minecraftforge/common/config/Config$Comment;",
+        "target": "setLevelCap",
+        "value": {
+          "values": [
+            "Configure player werewolves level cap. I highly recommend not increasing it past the default 20."
+          ]
+        }
+      },
+      {
+        "type": "FIELD",
+        "name": "Lnet/minecraftforge/common/config/Config$LangKey;",
+        "target": "spawnSilverOre",
+        "value": {
+          "value": "werewolf.config.spawnSilverOre.name"
+        }
+      },
+      {
+        "type": "FIELD",
+        "name": "Lnet/minecraftforge/common/config/Config$Comment;",
+        "target": "spawnSilverOre",
+        "value": {
+          "values": [
+            "Generate silver ore in world."
+          ]
+        }
+      },
+      {
+        "type": "FIELD",
+        "name": "Lnet/minecraftforge/common/config/Config$LangKey;",
+        "target": "wolfSleep",
+        "value": {
+          "value": "werewolf.config.wolfSleep.name"
+        }
+      },
+      {
+        "type": "FIELD",
+        "name": "Lnet/minecraftforge/common/config/Config$Comment;",
+        "target": "wolfSleep",
+        "value": {
+          "values": [
+            "Configure if werewolves are allowed to sleep while transformed."
+          ]
+        }
+      },
+      {
+        "type": "FIELD",
+        "name": "Lnet/minecraftforge/common/config/Config$LangKey;",
+        "target": "dimID",
+        "value": {
+          "value": "werewolf.config.dimID.name"
+        }
+      },
+      {
+        "type": "FIELD",
+        "name": "Lnet/minecraftforge/common/config/Config$Comment;",
+        "target": "dimID",
+        "value": {
+          "values": [
+            "Set the mod\u0027s Dimension ID."
+          ]
+        }
+      }
+    ]
+  },
+  "com/raz/howlingmoon/handler/ConfigHandler$Handler": {
+    "name": "com/raz/howlingmoon/handler/ConfigHandler$Handler",
+    "annotations": [
+      {
+        "type": "CLASS",
+        "name": "Lnet/minecraftforge/fml/common/Mod$EventBusSubscriber;",
+        "target": "com/raz/howlingmoon/handler/ConfigHandler$Handler",
+        "values": {
+          "modid": {
+            "value": "howlingmoon"
+          }
+        }
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onConfigChanged(Lnet/minecraftforge/fml/client/event/ConfigChangedEvent$OnConfigChangedEvent;)V"
+      }
+    ]
+  },
+  "com/raz/howlingmoon/handler/GuiHandler": {
+    "name": "com/raz/howlingmoon/handler/GuiHandler",
+    "interfaces": [
+      "net/minecraftforge/fml/common/network/IGuiHandler"
+    ]
+  },
+  "com/raz/howlingmoon/handler/RegistryHandler": {
+    "name": "com/raz/howlingmoon/handler/RegistryHandler",
+    "annotations": [
+      {
+        "type": "CLASS",
+        "name": "Lnet/minecraftforge/fml/common/Mod$EventBusSubscriber;",
+        "target": "com/raz/howlingmoon/handler/RegistryHandler"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onItemRegister(Lnet/minecraftforge/event/RegistryEvent$Register;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onBlockRegister(Lnet/minecraftforge/event/RegistryEvent$Register;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onSoundRegister(Lnet/minecraftforge/event/RegistryEvent$Register;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "onModelRegister(Lnet/minecraftforge/client/event/ModelRegistryEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "registerPotions(Lnet/minecraftforge/event/RegistryEvent$Register;)V"
+      }
+    ]
+  },
+  "com/raz/howlingmoon/handler/WerewolfTick": {
+    "name": "com/raz/howlingmoon/handler/WerewolfTick",
+    "annotations": [
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "playerTick(Lnet/minecraftforge/fml/common/gameevent/TickEvent$PlayerTickEvent;)V"
+      },
+      {
+        "type": "METHOD",
+        "name": "Lnet/minecraftforge/fml/common/eventhandler/SubscribeEvent;",
+        "target": "werewolfItemPickup(Lnet/minecraftforge/fml/common/gameevent/PlayerEvent$ItemPickupEvent;)V"
+      }
+    ]
+  },
+  "com/raz/howlingmoon/items/ItemMoonstone": {
+    "name": "com/raz/howlingmoon/items/ItemMoonstone",
+    "interfaces": [
+      "com/raz/howlingmoon/IModelRegister"
+    ]
+  },
+  "com/raz/howlingmoon/items/ItemSilverIngot": {
+    "name": "com/raz/howlingmoon/items/ItemSilverIngot",
+    "interfaces": [
+      "com/raz/howlingmoon/IModelRegister"
+    ]
+  },
+  "com/raz/howlingmoon/items/ItemSilverSword": {
+    "name": "com/raz/howlingmoon/items/ItemSilverSword",
+    "interfaces": [
+      "com/raz/howlingmoon/IModelRegister"
+    ]
+  },
+  "com/raz/howlingmoon/items/ItemWolfsbanePotion": {
+    "name": "com/raz/howlingmoon/items/ItemWolfsbanePotion",
+    "interfaces": [
+      "com/raz/howlingmoon/IModelRegister"
+    ]
+  },
+  "com/raz/howlingmoon/packets/AbstractMessage": {
+    "name": "com/raz/howlingmoon/packets/AbstractMessage",
+    "interfaces": [
+      "net/minecraftforge/fml/common/network/simpleimpl/IMessage",
+      "net/minecraftforge/fml/common/network/simpleimpl/IMessageHandler"
+    ]
+  },
+  "com/raz/howlingmoon/packets/AbstractMessage$1": {
+    "name": "com/raz/howlingmoon/packets/AbstractMessage$1",
+    "interfaces": [
+      "java/lang/Runnable"
+    ]
+  }
+}
