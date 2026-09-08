@@ -178,8 +178,8 @@ public class HMChunkGenerator implements IChunkGenerator {
       TemplateManager templatemanager = worldserver.getStructureTemplateManager();
       Template template = templatemanager.getTemplate(minecraftserver, loc);
       ChunkPos chunkPos = null;
-      if (this.worldObj.getChunkFromBlockCoords(new BlockPos(x, 0, z)) != null) {
-         chunkPos = this.worldObj.getChunkFromBlockCoords(new BlockPos(x, 0, z)).getPos();
+      if (this.worldObj.getChunkFromChunkCoords(x, z) != null) {
+         chunkPos = this.worldObj.getChunkFromChunkCoords(x, z).getPos();
       }
 
       if (template != null) {
