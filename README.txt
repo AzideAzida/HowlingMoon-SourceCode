@@ -8,7 +8,7 @@ I am putting this here so that if someone wants to understand the inner workings
 
 This was decompiled on the web using https://www.decompiler.com/
 
-And it was then deobfuscated using a custom program in C# (Which is currently non-public) that I hastily put together in like 30 minutes. It used mapping files that I took from https://github.com/SimplyProgrammer/Minecraft-Deobfuscator3000
+And it was then deobfuscated using https://github.com/AzideAzida/Deobf , which was written by yours truly.
 
 It is important to note that I had to refactor some code in order to get it fully working after that. Mainly, I made a utilities class on com.azide.howlingmoon.Utilities that has a single method that I needed. Moreover, I could not figure out how to get the weird custom textures directory that the mod creates on the configs folder, so I just removed that feature. (Seriously, just use a resource pack at that point.)
 
